@@ -258,6 +258,13 @@
     .hero{min-height:76vh}
     .modal-body{padding:20px 20px 26px}
   }
+
+  /* LANGUAGE SWITCH */
+  .lang{margin-left:auto;display:flex;border:1px solid #d6c7a8;border-radius:999px;overflow:hidden;flex:none}
+  .lang button{border:0;background:transparent;font:700 12px/1 'Inter',system-ui,sans-serif;letter-spacing:1.5px;padding:8px 13px;cursor:pointer;color:var(--ink)}
+  .lang button:hover{color:var(--primary-d)}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  @media(max-width:520px){ .nav{gap:14px;padding:0 14px} .nav .brand{font-size:17px;letter-spacing:2px;white-space:nowrap} .nav .links{gap:14px} .nav .links a{font-size:11px;letter-spacing:1px;white-space:nowrap} .lang button{padding:7px 9px;font-size:11px} }
 </style>
 </head>
 <body>
@@ -267,8 +274,9 @@
   <div class="nav">
     <a class="brand" href="#top">Magic <span>China</span></a>
     <nav class="links">
-      <a href="about.html">About us</a>
+      <a href="about.html" data-i18n="0">About us</a>
     </nav>
+    <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
   </div>
 </header>
 
@@ -278,39 +286,39 @@
 
     <div class="slide" style="background-image:url('images/shanghai-bund.jpg')">
       <div class="inner">
-        <div class="cat"><span class="en">Most Popular</span></div>
-        <h2>Classic Shanghai Day Tour</h2>
-        <div class="meta">Shanghai · 1 day &nbsp;·&nbsp; <b>Price on request</b></div>
-        <p class="desc">The Bund, Lujiazui skyline, Shanghai Tower, Yu Garden and an evening Huangpu River cruise — the city's icons in a day.</p>
+        <div class="cat"><span class="en" data-i18n="6">Most Popular</span></div>
+        <h2 data-i18n="7">Classic Shanghai Day Tour</h2>
+        <div class="meta" data-i18n="8">Shanghai · 1 day &nbsp;·&nbsp; <b data-i18n="40">Price on request</b></div>
+        <p class="desc" data-i18n="9">The Bund, Lujiazui skyline, Shanghai Tower, Yu Garden and an evening Huangpu River cruise — the city's icons in a day.</p>
         <div class="scta">
-          <a class="btn btn-primary" href="#contact" data-enquire="sh-day">Enquire now →</a>
-          <a class="btn btn-outline-light" href="#routes">See all tours</a>
+          <a class="btn btn-primary" href="#contact" data-enquire="sh-day" data-i18n="10">Enquire now →</a>
+          <a class="btn btn-outline-light" href="#routes" data-i18n="11">See all tours</a>
         </div>
       </div>
     </div>
 
     <div class="slide" style="background-image:url('images/tianmen.jpg')">
       <div class="inner">
-        <div class="cat"><span class="en">Featured This Month</span></div>
-        <h2>Tianmen Mountain</h2>
-        <div class="meta">Zhangjiajie · 1 day &nbsp;·&nbsp; <b>Price on request</b></div>
-        <p class="desc">Cable car, Tianmen Cave, the 999 Stairway, Guigu cliff plank road and the famous glass walkway.</p>
+        <div class="cat"><span class="en" data-i18n="12">Featured This Month</span></div>
+        <h2 data-i18n="13">Tianmen Mountain</h2>
+        <div class="meta" data-i18n="14">Zhangjiajie · 1 day &nbsp;·&nbsp; <b data-i18n="40">Price on request</b></div>
+        <p class="desc" data-i18n="15">Cable car, Tianmen Cave, the 999 Stairway, Guigu cliff plank road and the famous glass walkway.</p>
         <div class="scta">
-          <a class="btn btn-primary" href="#contact" data-enquire="zjj-tianmen">Enquire now →</a>
-          <a class="btn btn-outline-light" href="#routes">See all tours</a>
+          <a class="btn btn-primary" href="#contact" data-enquire="zjj-tianmen" data-i18n="10">Enquire now →</a>
+          <a class="btn btn-outline-light" href="#routes" data-i18n="11">See all tours</a>
         </div>
       </div>
     </div>
 
     <div class="slide" style="background-image:url('images/shanghai-pudong.jpg')">
       <div class="inner">
-        <div class="cat"><span class="en">Best Value</span></div>
-        <h2>Shanghai in a Snapshot</h2>
-        <div class="meta">Shanghai · 2.5 hours &nbsp;·&nbsp; <b>Price on request</b></div>
-        <p class="desc">Yu Garden, the City God Temple bazaar, the Bund and the Lujiazui skyline — the city's icons in just 2.5 hours.</p>
+        <div class="cat"><span class="en" data-i18n="16">Best Value</span></div>
+        <h2 data-i18n="17">Shanghai in a Snapshot</h2>
+        <div class="meta" data-i18n="18">Shanghai · 2.5 hours &nbsp;·&nbsp; <b data-i18n="40">Price on request</b></div>
+        <p class="desc" data-i18n="19">Yu Garden, the City God Temple bazaar, the Bund and the Lujiazui skyline — the city's icons in just 2.5 hours.</p>
         <div class="scta">
-          <a class="btn btn-primary" href="#contact" data-enquire="sh-express">Enquire now →</a>
-          <a class="btn btn-outline-light" href="#routes">See all tours</a>
+          <a class="btn btn-primary" href="#contact" data-enquire="sh-express" data-i18n="10">Enquire now →</a>
+          <a class="btn btn-outline-light" href="#routes" data-i18n="11">See all tours</a>
         </div>
       </div>
     </div>
@@ -325,211 +333,211 @@
 <section class="block" id="routes">
   <div class="wrap">
     <div class="section-head">
-      <div class="tag">Our tours</div>
-      <h2>Guided tours, all sorted for you</h2>
-      <p>Ready-to-book tours in Beijing, Zhangjiajie, Shanghai and Sichuan — tickets, transfers and an English-speaking guide included, so you just show up and enjoy. Tap any tour for details.</p>
+      <div class="tag" data-i18n="20">Our tours</div>
+      <h2 data-i18n="21">Guided tours, all sorted for you</h2>
+      <p data-i18n="22">Ready-to-book tours in Beijing, Zhangjiajie, Shanghai and Sichuan — tickets, transfers and an English- or Spanish-speaking guide included, so you just show up and enjoy. Tap any tour for details.</p>
     </div>
     <div class="filterbar" id="routeFilter">
-      <button class="fpill active" data-f="all">All tours</button>
-      <button class="fpill" data-f="nature">Nature</button>
-      <button class="fpill" data-f="heritage">Heritage</button>
-      <button class="fpill" data-f="modern">Modern</button>
+      <button class="fpill active" data-f="all" data-i18n="23">All tours</button>
+      <button class="fpill" data-f="nature" data-i18n="24">Nature</button>
+      <button class="fpill" data-f="heritage" data-i18n="25">Heritage</button>
+      <button class="fpill" data-f="modern" data-i18n="26">Modern</button>
       <button class="fpill" data-f="pandas">Pandas</button>
     </div>
     <div class="cards" id="cards">
 
       <div class="card" data-cat="nature" data-tour="zjj-forest">
         <div class="thumb" style="background-image:url('images/zhangjiajie.jpg')">
-          <span class="chip">1-Day Tour</span><span class="days">1 day</span>
+          <span class="chip" data-i18n="27">1-Day Tour</span><span class="days" data-i18n="32">1 day</span>
         </div>
         <div class="body">
-          <div class="style">Zhangjiajie National Forest Park</div>
-          <h3>Avatar Forest Park Highlights</h3>
-          <p>Bailong Elevator · Yuanjiajie · Tianzi Mountain · Ten-Mile Gallery · Golden Whip Stream.</p>
-          <div class="incl"><b>Includes:</b> park ticket · park shuttle · hotel pick-up &amp; drop-off · English guide.</div>
-          <div class="foot"><div class="from">Price on request</div><span class="more">View details →</span></div>
+          <div class="style" data-i18n="42">Zhangjiajie National Forest Park</div>
+          <h3 data-i18n="43">Avatar Forest Park Highlights</h3>
+          <p data-i18n="44">Bailong Elevator · Yuanjiajie · Tianzi Mountain · Ten-Mile Gallery · Golden Whip Stream.</p>
+          <div class="incl" data-i18n="45"><b>Includes:</b> park ticket · park shuttle · hotel pick-up &amp; drop-off · English guide.</div>
+          <div class="foot"><div class="from" data-i18n="40">Price on request</div><span class="more" data-i18n="41">View details →</span></div>
         </div>
       </div>
 
       <div class="card" data-cat="nature" data-tour="zjj-tianmen">
         <div class="thumb" style="background-image:url('images/tianmen.jpg')">
-          <span class="chip">1-Day Tour</span><span class="days">1 day</span>
+          <span class="chip" data-i18n="27">1-Day Tour</span><span class="days" data-i18n="32">1 day</span>
         </div>
         <div class="body">
-          <div class="style">Tianmen Mountain</div>
-          <h3>Tianmen Mountain &amp; Glass Walkway</h3>
-          <p>Cable car · Tianmen Cave · 999 Stairway · Guigu cliff plank road · glass walkway.</p>
-          <div class="incl"><b>Includes:</b> hotel pick-up · park ticket · round-trip cable car · park shuttle · English guide.</div>
-          <div class="foot"><div class="from">Price on request</div><span class="more">View details →</span></div>
+          <div class="style" data-i18n="13">Tianmen Mountain</div>
+          <h3 data-i18n="46">Tianmen Mountain &amp; Glass Walkway</h3>
+          <p data-i18n="47">Cable car · Tianmen Cave · 999 Stairway · Guigu cliff plank road · glass walkway.</p>
+          <div class="incl" data-i18n="48"><b>Includes:</b> hotel pick-up · park ticket · round-trip cable car · park shuttle · English guide.</div>
+          <div class="foot"><div class="from" data-i18n="40">Price on request</div><span class="more" data-i18n="41">View details →</span></div>
         </div>
       </div>
 
       <div class="card" data-cat="nature" data-tour="zjj-2day">
         <div class="thumb" style="background-image:url('images/glassbridge.jpg')">
-          <span class="chip">2-Day Tour</span><span class="days">2 days</span>
+          <span class="chip" data-i18n="28">2-Day Tour</span><span class="days" data-i18n="33">2 days</span>
         </div>
         <div class="body">
-          <div class="style">Forest Park · Tianmen · Glass Bridge</div>
-          <h3>Zhangjiajie in Full</h3>
-          <p><b>Day 1:</b> Forest Park highlights.<br><b>Day 2:</b> Tianmen Mountain loop · Grand Canyon Glass Bridge.</p>
-          <div class="incl"><b>Includes:</b> 3 park tickets · park shuttles · transfers · English guide.</div>
-          <div class="foot"><div class="from">Price on request</div><span class="more">View details →</span></div>
+          <div class="style" data-i18n="49">Forest Park · Tianmen · Glass Bridge</div>
+          <h3 data-i18n="50">Zhangjiajie in Full</h3>
+          <p data-i18n="51"><b>Day 1:</b> Forest Park highlights.<br><b>Day 2:</b> Tianmen Mountain loop · Grand Canyon Glass Bridge.</p>
+          <div class="incl" data-i18n="52"><b>Includes:</b> 3 park tickets · park shuttles · transfers · English guide.</div>
+          <div class="foot"><div class="from" data-i18n="40">Price on request</div><span class="more" data-i18n="41">View details →</span></div>
         </div>
       </div>
 
       <div class="card" data-cat="modern" data-tour="sh-day">
         <div class="thumb" style="background-image:url('images/shanghai-pudong.jpg')">
-          <span class="chip">1-Day Tour</span><span class="days">1 day</span>
+          <span class="chip" data-i18n="27">1-Day Tour</span><span class="days" data-i18n="32">1 day</span>
         </div>
         <div class="body">
-          <div class="style">Shanghai · Full day</div>
-          <h3>Classic Shanghai Day Tour</h3>
-          <p>City God Temple · The Bund · Lujiazui · Shanghai Tower · Huangpu River cruise.</p>
-          <div class="incl"><b>Includes:</b> transfers · English guide · Shanghai Tower · Huangpu River cruise.</div>
-          <div class="foot"><div class="from">Price on request</div><span class="more">View details →</span></div>
+          <div class="style" data-i18n="53">Shanghai · Full day</div>
+          <h3 data-i18n="7">Classic Shanghai Day Tour</h3>
+          <p data-i18n="54">City God Temple · The Bund · Lujiazui · Shanghai Tower · Huangpu River cruise.</p>
+          <div class="incl" data-i18n="55"><b>Includes:</b> transfers · English guide · Shanghai Tower · Huangpu River cruise.</div>
+          <div class="foot"><div class="from" data-i18n="40">Price on request</div><span class="more" data-i18n="41">View details →</span></div>
         </div>
       </div>
 
       <div class="card" data-cat="modern" data-tour="sh-express">
         <div class="thumb" style="background-image:url('images/shanghai-bund.jpg')">
-          <span class="chip">Express</span><span class="days">2.5 hrs</span>
+          <span class="chip" data-i18n="30">Express</span><span class="days" data-i18n="35">2.5 hrs</span>
         </div>
         <div class="body">
-          <div class="style">Shanghai · Express tour</div>
-          <h3>Shanghai in a Snapshot</h3>
-          <p>Yu Garden · City God Temple · The Bund · Lujiazui skyline — in 2.5 hours.</p>
-          <div class="incl"><b>Includes:</b> transfers · English guide.<br><span class="excl">Excludes: attraction entrance tickets.</span></div>
-          <div class="foot"><div class="from">Price on request</div><span class="more">View details →</span></div>
+          <div class="style" data-i18n="56">Shanghai · Express tour</div>
+          <h3 data-i18n="17">Shanghai in a Snapshot</h3>
+          <p data-i18n="57">Yu Garden · City God Temple · The Bund · Lujiazui skyline — in 2.5 hours.</p>
+          <div class="incl" data-i18n="58"><b>Includes:</b> transfers · English guide.<br><span class="excl">Excludes: attraction entrance tickets.</span></div>
+          <div class="foot"><div class="from" data-i18n="40">Price on request</div><span class="more" data-i18n="41">View details →</span></div>
         </div>
       </div>
 
       <div class="card" data-cat="heritage" data-tour="sc-leshan-emei">
         <div class="thumb" style="background-image:url('images/leshan.jpg')">
-          <span class="chip">1-Day Tour</span><span class="days">Thu &amp; Sun</span>
+          <span class="chip" data-i18n="27">1-Day Tour</span><span class="days" data-i18n="36">Thu &amp; Sun</span>
         </div>
         <div class="body">
-          <div class="style">Sichuan · Leshan &amp; Emei</div>
-          <h3>Leshan Buddha &amp; Mount Emei</h3>
-          <p>UNESCO double feature — the Leshan Giant Buddha by boat, then Mount Emei's Golden Summit by cable car.</p>
-          <div class="incl"><b>Includes:</b> A/C vehicle · hotel pickup · English guide · admission (Emei &amp; Leshan boat).</div>
-          <div class="foot"><div class="from">Price on request</div><span class="more">View details →</span></div>
+          <div class="style" data-i18n="59">Sichuan · Leshan &amp; Emei</div>
+          <h3 data-i18n="60">Leshan Buddha &amp; Mount Emei</h3>
+          <p data-i18n="61">UNESCO double feature — the Leshan Giant Buddha by boat, then Mount Emei's Golden Summit by cable car.</p>
+          <div class="incl" data-i18n="62"><b>Includes:</b> A/C vehicle · hotel pickup · English guide · admission (Emei &amp; Leshan boat).</div>
+          <div class="foot"><div class="from" data-i18n="40">Price on request</div><span class="more" data-i18n="41">View details →</span></div>
         </div>
       </div>
 
       <div class="card" data-cat="pandas" data-tour="sc-panda-leshan">
         <div class="thumb" style="background-image:url('images/panda.jpg')">
-          <span class="chip">1-Day Tour</span><span class="days">Wed &amp; Sat</span>
+          <span class="chip" data-i18n="27">1-Day Tour</span><span class="days" data-i18n="37">Wed &amp; Sat</span>
         </div>
         <div class="body">
-          <div class="style">Sichuan · Panda &amp; Leshan</div>
-          <h3>Panda Base &amp; Leshan Buddha</h3>
-          <p>Early panda viewing, then the Leshan Giant Buddha — two World Heritage Sites in one relaxed day.</p>
-          <div class="incl"><b>Includes:</b> A/C vehicle · hotel pickup · English guide · admission.</div>
-          <div class="foot"><div class="from">Price on request</div><span class="more">View details →</span></div>
+          <div class="style" data-i18n="63">Sichuan · Panda &amp; Leshan</div>
+          <h3 data-i18n="64">Panda Base &amp; Leshan Buddha</h3>
+          <p data-i18n="65">Early panda viewing, then the Leshan Giant Buddha — two World Heritage Sites in one relaxed day.</p>
+          <div class="incl" data-i18n="66"><b>Includes:</b> A/C vehicle · hotel pickup · English guide · admission.</div>
+          <div class="foot"><div class="from" data-i18n="40">Price on request</div><span class="more" data-i18n="41">View details →</span></div>
         </div>
       </div>
 
       <div class="card" data-cat="heritage" data-tour="sc-panda-dujiangyan">
         <div class="thumb" style="background-image:url('images/dujiangyan.jpg')">
-          <span class="chip">1-Day Tour</span><span class="days">Mon &amp; Fri</span>
+          <span class="chip" data-i18n="27">1-Day Tour</span><span class="days" data-i18n="38">Mon &amp; Fri</span>
         </div>
         <div class="body">
-          <div class="style">Sichuan · Panda &amp; Dujiangyan</div>
-          <h3>Panda Base &amp; Dujiangyan</h3>
-          <p>See red pandas in the treetops, then the 2,300-year-old Dujiangyan Irrigation System (UNESCO).</p>
-          <div class="incl"><b>Includes:</b> A/C vehicle · hotel pickup · English guide · admission.</div>
-          <div class="foot"><div class="from">Price on request</div><span class="more">View details →</span></div>
+          <div class="style" data-i18n="67">Sichuan · Panda &amp; Dujiangyan</div>
+          <h3 data-i18n="68">Panda Base &amp; Dujiangyan</h3>
+          <p data-i18n="69">See red pandas in the treetops, then the 2,300-year-old Dujiangyan Irrigation System (UNESCO).</p>
+          <div class="incl" data-i18n="66"><b>Includes:</b> A/C vehicle · hotel pickup · English guide · admission.</div>
+          <div class="foot"><div class="from" data-i18n="40">Price on request</div><span class="more" data-i18n="41">View details →</span></div>
         </div>
       </div>
 
       <div class="card" data-cat="pandas" data-tour="sc-panda-ticket">
         <div class="thumb" style="background-image:url('images/panda.jpg')">
-          <span class="chip">Ticket + Guide</span><span class="days">Daily</span>
+          <span class="chip" data-i18n="31">Ticket + Guide</span><span class="days" data-i18n="39">Daily</span>
         </div>
         <div class="body">
-          <div class="style">Chengdu · Panda Base</div>
-          <h3>Panda Base Ticket + Commentary</h3>
-          <p>Entry ticket to the Chengdu Giant Panda Breeding Research Base + 2-hour English commentary + earpiece.</p>
-          <div class="incl"><b>Includes:</b> Panda Base ticket · 2-hour English commentary · earpiece. Meet 08:30, South Gate.</div>
-          <div class="foot"><div class="from">Price on request</div><span class="more">View details →</span></div>
+          <div class="style" data-i18n="70">Chengdu · Panda Base</div>
+          <h3 data-i18n="71">Panda Base Ticket + Commentary</h3>
+          <p data-i18n="72">Entry ticket to the Chengdu Giant Panda Breeding Research Base + 2-hour English commentary + earpiece.</p>
+          <div class="incl" data-i18n="73"><b>Includes:</b> Panda Base ticket · 2-hour English commentary · earpiece. Meet 08:30, South Gate.</div>
+          <div class="foot"><div class="from" data-i18n="40">Price on request</div><span class="more" data-i18n="41">View details →</span></div>
         </div>
       </div>
 
       <div class="card" data-cat="heritage" data-tour="bj-classic-3d">
         <div class="thumb" style="background-image:url('images/bj-forbidden.jpg')">
-          <span class="chip">3-Day Tour</span><span class="days">3 days</span>
+          <span class="chip" data-i18n="29">3-Day Tour</span><span class="days" data-i18n="34">3 days</span>
         </div>
         <div class="body">
-          <div class="style">Beijing · Private car</div>
-          <h3>Beijing Classic · 3 Days</h3>
-          <p><b>D1:</b> Tian'anmen · Forbidden City · Jingshan.<br><b>D2:</b> Mutianyu Great Wall · hutong stay.<br><b>D3:</b> Olympic Park · Temple of Heaven.</p>
-          <div class="incl"><b>Includes:</b> private car &amp; driver · English guide · hotel pick-up.</div>
-          <div class="foot"><div class="from">Price on request</div><span class="more">View details →</span></div>
+          <div class="style" data-i18n="74">Beijing · Private car</div>
+          <h3 data-i18n="75">Beijing Classic · 3 Days</h3>
+          <p data-i18n="76"><b>D1:</b> Tian'anmen · Forbidden City · Jingshan.<br><b>D2:</b> Mutianyu Great Wall · hutong stay.<br><b>D3:</b> Olympic Park · Temple of Heaven.</p>
+          <div class="incl" data-i18n="77"><b>Includes:</b> private car &amp; driver · English guide · hotel pick-up.</div>
+          <div class="foot"><div class="from" data-i18n="40">Price on request</div><span class="more" data-i18n="41">View details →</span></div>
         </div>
       </div>
 
       <div class="card" data-cat="heritage" data-tour="bj-culture-3d">
         <div class="thumb" style="background-image:url('images/bj-summerpalace.jpg')">
-          <span class="chip">3-Day Tour</span><span class="days">3 days</span>
+          <span class="chip" data-i18n="29">3-Day Tour</span><span class="days" data-i18n="34">3 days</span>
         </div>
         <div class="body">
-          <div class="style">Beijing · Private car</div>
-          <h3>Beijing Culture &amp; Gardens · 3 Days</h3>
-          <p><b>D1:</b> National Museum · Qianmen &amp; Dashilan · Liulichang.<br><b>D2:</b> Summer Palace · hutongs · Confucius Temple.<br><b>D3:</b> Ming Tombs · Old Summer Palace.</p>
-          <div class="incl"><b>Includes:</b> private car &amp; driver · English guide · hotel pick-up.</div>
-          <div class="foot"><div class="from">Price on request</div><span class="more">View details →</span></div>
+          <div class="style" data-i18n="74">Beijing · Private car</div>
+          <h3 data-i18n="78">Beijing Culture &amp; Gardens · 3 Days</h3>
+          <p data-i18n="79"><b>D1:</b> National Museum · Qianmen &amp; Dashilan · Liulichang.<br><b>D2:</b> Summer Palace · hutongs · Confucius Temple.<br><b>D3:</b> Ming Tombs · Old Summer Palace.</p>
+          <div class="incl" data-i18n="77"><b>Includes:</b> private car &amp; driver · English guide · hotel pick-up.</div>
+          <div class="foot"><div class="from" data-i18n="40">Price on request</div><span class="more" data-i18n="41">View details →</span></div>
         </div>
       </div>
 
       <div class="card" data-cat="heritage" data-tour="bj-highlights-2d">
         <div class="thumb" style="background-image:url('images/bj-greatwall.jpg')">
-          <span class="chip">2-Day Tour</span><span class="days">2 days</span>
+          <span class="chip" data-i18n="28">2-Day Tour</span><span class="days" data-i18n="33">2 days</span>
         </div>
         <div class="body">
-          <div class="style">Beijing · Private car</div>
-          <h3>Beijing Highlights · 2 Days</h3>
-          <p><b>D1:</b> Tian'anmen · Forbidden City · Jingshan · Drum Tower &amp; Shichahai.<br><b>D2:</b> Mutianyu Great Wall, past the Bird's Nest &amp; Water Cube.</p>
-          <div class="incl"><b>Includes:</b> private car &amp; driver · English guide · hotel pick-up.</div>
-          <div class="foot"><div class="from">Price on request</div><span class="more">View details →</span></div>
+          <div class="style" data-i18n="74">Beijing · Private car</div>
+          <h3 data-i18n="80">Beijing Highlights · 2 Days</h3>
+          <p data-i18n="81"><b>D1:</b> Tian'anmen · Forbidden City · Jingshan · Drum Tower &amp; Shichahai.<br><b>D2:</b> Mutianyu Great Wall, past the Bird's Nest &amp; Water Cube.</p>
+          <div class="incl" data-i18n="77"><b>Includes:</b> private car &amp; driver · English guide · hotel pick-up.</div>
+          <div class="foot"><div class="from" data-i18n="40">Price on request</div><span class="more" data-i18n="41">View details →</span></div>
         </div>
       </div>
 
       <div class="card" data-cat="heritage" data-tour="bj-gardens-2d">
         <div class="thumb" style="background-image:url('images/bj-tiantan.jpg')">
-          <span class="chip">2-Day Tour</span><span class="days">2 days</span>
+          <span class="chip" data-i18n="28">2-Day Tour</span><span class="days" data-i18n="33">2 days</span>
         </div>
         <div class="body">
-          <div class="style">Beijing · Private car</div>
-          <h3>Imperial Gardens &amp; Hutongs · 2 Days</h3>
-          <p><b>D1:</b> Summer Palace · Old Summer Palace · hutong cafés · Lama Temple.<br><b>D2:</b> Temple of Heaven · Qianmen &amp; Dashilan · Peking Opera.</p>
-          <div class="incl"><b>Includes:</b> private car &amp; driver · English guide · hotel pick-up.</div>
-          <div class="foot"><div class="from">Price on request</div><span class="more">View details →</span></div>
+          <div class="style" data-i18n="74">Beijing · Private car</div>
+          <h3 data-i18n="82">Imperial Gardens &amp; Hutongs · 2 Days</h3>
+          <p data-i18n="83"><b>D1:</b> Summer Palace · Old Summer Palace · hutong cafés · Lama Temple.<br><b>D2:</b> Temple of Heaven · Qianmen &amp; Dashilan · Peking Opera.</p>
+          <div class="incl" data-i18n="77"><b>Includes:</b> private car &amp; driver · English guide · hotel pick-up.</div>
+          <div class="foot"><div class="from" data-i18n="40">Price on request</div><span class="more" data-i18n="41">View details →</span></div>
         </div>
       </div>
 
       <div class="card" data-cat="heritage" data-tour="bj-gubei-2d">
         <div class="thumb" style="background-image:url('images/bj-gubei.jpg')">
-          <span class="chip">2-Day Tour</span><span class="days">2 days</span>
+          <span class="chip" data-i18n="28">2-Day Tour</span><span class="days" data-i18n="33">2 days</span>
         </div>
         <div class="body">
-          <div class="style">Beijing · Private car</div>
-          <h3>Gubei Water Town &amp; Simatai · 2 Days</h3>
-          <p><b>D1:</b> Gubei Water Town · Simatai Great Wall night views · overnight in town.<br><b>D2:</b> Quiet morning in the water town, then Confucius Temple &amp; Imperial College.</p>
-          <div class="incl"><b>Includes:</b> private car &amp; driver · English guide · hotel pick-up.</div>
-          <div class="foot"><div class="from">Price on request</div><span class="more">View details →</span></div>
+          <div class="style" data-i18n="74">Beijing · Private car</div>
+          <h3 data-i18n="84">Gubei Water Town &amp; Simatai · 2 Days</h3>
+          <p data-i18n="85"><b>D1:</b> Gubei Water Town · Simatai Great Wall night views · overnight in town.<br><b>D2:</b> Quiet morning in the water town, then Confucius Temple &amp; Imperial College.</p>
+          <div class="incl" data-i18n="77"><b>Includes:</b> private car &amp; driver · English guide · hotel pick-up.</div>
+          <div class="foot"><div class="from" data-i18n="40">Price on request</div><span class="more" data-i18n="41">View details →</span></div>
         </div>
       </div>
 
       <div class="card" data-cat="heritage" data-tour="bj-oldbeijing-2d">
         <div class="thumb" style="background-image:url('images/bj-hutong.jpg')">
-          <span class="chip">2-Day Tour</span><span class="days">2 days</span>
+          <span class="chip" data-i18n="28">2-Day Tour</span><span class="days" data-i18n="33">2 days</span>
         </div>
         <div class="body">
-          <div class="style">Beijing · Private car</div>
-          <h3>Old Beijing &amp; Hutongs · 2 Days</h3>
-          <p><b>D1:</b> National Museum · Qianmen &amp; Dashilan · Prince Gong's Mansion · Houhai.<br><b>D2:</b> Confucius Temple · Ditan Park · Liulichang calligraphy.</p>
-          <div class="incl"><b>Includes:</b> private car &amp; driver · English guide · hotel pick-up.</div>
-          <div class="foot"><div class="from">Price on request</div><span class="more">View details →</span></div>
+          <div class="style" data-i18n="74">Beijing · Private car</div>
+          <h3 data-i18n="86">Old Beijing &amp; Hutongs · 2 Days</h3>
+          <p data-i18n="87"><b>D1:</b> National Museum · Qianmen &amp; Dashilan · Prince Gong's Mansion · Houhai.<br><b>D2:</b> Confucius Temple · Ditan Park · Liulichang calligraphy.</p>
+          <div class="incl" data-i18n="77"><b>Includes:</b> private car &amp; driver · English guide · hotel pick-up.</div>
+          <div class="foot"><div class="from" data-i18n="40">Price on request</div><span class="more" data-i18n="41">View details →</span></div>
         </div>
       </div>
 
@@ -542,16 +550,16 @@
 <section class="block" id="custom" style="background:#f4ebd8">
   <div class="wrap">
     <div class="section-head">
-      <div class="tag">Custom planning</div>
-      <h2>Don't see your perfect trip?</h2>
-      <p>Tell me your dates, pace and interests, and I'll design a completely custom itinerary built around you. Here's how it works:</p>
+      <div class="tag" data-i18n="88">Custom planning</div>
+      <h2 data-i18n="89">Don't see your perfect trip?</h2>
+      <p data-i18n="90">Tell me your dates, pace and interests, and I'll design a completely custom itinerary built around you. Here's how it works:</p>
     </div>
     <div class="steps-mini">
-      <div class="smini"><span class="n">1</span><div><b>Tell me your dream</b><span>Your dates, budget, must-sees and travel style.</span></div></div>
-      <div class="smini"><span class="n">2</span><div><b>I craft your route</b><span>A day-by-day plan with handpicked hotels &amp; tickets.</span></div></div>
-      <div class="smini"><span class="n">3</span><div><b>Travel with confidence</b><span>On-the-go guide, payment &amp; language tips, chat support.</span></div></div>
+      <div class="smini"><span class="n">1</span><div><b data-i18n="91">Tell me your dream</b><span data-i18n="92">Your dates, budget, must-sees and travel style.</span></div></div>
+      <div class="smini"><span class="n">2</span><div><b data-i18n="93">I craft your route</b><span data-i18n="94">A day-by-day plan with handpicked hotels &amp; tickets.</span></div></div>
+      <div class="smini"><span class="n">3</span><div><b data-i18n="95">Travel with confidence</b><span data-i18n="96">On-the-go guide, payment &amp; language tips, chat support.</span></div></div>
     </div>
-    <div style="text-align:center"><a class="btn btn-primary" href="#contact">Enquire about a custom trip →</a></div>
+    <div style="text-align:center"><a class="btn btn-primary" href="#contact" data-i18n="97">Enquire about a custom trip →</a></div>
   </div>
 </section>
 
@@ -559,14 +567,14 @@
 <section class="block" id="why">
   <div class="wrap">
     <div class="section-head">
-      <div class="tag">Why travelers choose me</div>
-      <h2>A local who speaks your language</h2>
+      <div class="tag" data-i18n="98">Why travelers choose me</div>
+      <h2 data-i18n="99">A local who speaks your language</h2>
     </div>
     <div class="why">
-      <div class="item"><div class="ic">🧭</div><h4>Truly personal</h4><p>Built around your pace, taste and budget — never a copy-paste template.</p></div>
-      <div class="item"><div class="ic">🏮</div><h4>Local insider</h4><p>Beyond the tourist traps: real food, real neighborhoods, real China.</p></div>
-      <div class="item"><div class="ic">📱</div><h4>Zero stress</h4><p>Set up Alipay, WeChat, eSIM and VPN before you even land.</p></div>
-      <div class="item"><div class="ic">⚡</div><h4>Fast turnaround</h4><p>Your draft itinerary in 2–3 days, revisions until it's perfect.</p></div>
+      <div class="item"><div class="ic">🧭</div><h4 data-i18n="100">Truly personal</h4><p data-i18n="101">Built around your pace, taste and budget — never a copy-paste template.</p></div>
+      <div class="item"><div class="ic">🏮</div><h4 data-i18n="102">Local insider</h4><p data-i18n="103">Beyond the tourist traps: real food, real neighborhoods, real China.</p></div>
+      <div class="item"><div class="ic">📱</div><h4 data-i18n="104">Zero stress</h4><p data-i18n="105">Set up Alipay, WeChat, eSIM and VPN before you even land.</p></div>
+      <div class="item"><div class="ic">⚡</div><h4 data-i18n="106">Fast turnaround</h4><p data-i18n="107">Your draft itinerary in 2–3 days, revisions until it's perfect.</p></div>
     </div>
   </div>
 </section>
@@ -576,25 +584,25 @@
   <div class="wrap">
     <div class="contact-grid">
       <div class="contact-intro">
-        <h2 class="serif">Ready to explore China?</h2>
-        <p>Tell me your dates and what you'd love to see. I'll reply with a plan and a quote — no commitment.</p>
+        <h2 class="serif" data-i18n="1">Ready to explore China?</h2>
+        <p data-i18n="108">Tell me your dates and what you'd love to see. I'll reply with a plan and a quote — no commitment.</p>
         <div class="people">
           <div class="person">
-            <img class="avatar" src="images/avatar-1.jpg" alt="" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Crect%20width=%2280%22%20height=%2280%22%20fill=%22%23efe3c8%22/%3E%3Ccircle%20cx=%2240%22%20cy=%2232%22%20r=%2214%22%20fill=%22%23cbb98f%22/%3E%3Cpath%20d=%22M16%2070c0-13%2010-20%2024-20s24%207%2024%2020z%22%20fill=%22%23cbb98f%22/%3E%3C/svg%3E'">
+            <img class="avatar" src="images/avatar-1.jpg" alt="Natalia" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Crect%20width=%2280%22%20height=%2280%22%20fill=%22%23efe3c8%22/%3E%3Ccircle%20cx=%2240%22%20cy=%2232%22%20r=%2214%22%20fill=%22%23cbb98f%22/%3E%3Cpath%20d=%22M16%2070c0-13%2010-20%2024-20s24%207%2024%2020z%22%20fill=%22%23cbb98f%22/%3E%3C/svg%3E'">
             <div class="pinfo">
               <h4>Natalia</h4>
-              <div class="role">Travel consultant</div>
+              <div class="role" data-i18n="2">Travel consultant</div>
               <a href="mailto:jajanatalia1@gmail.com">✉️ jajanatalia1@gmail.com</a>
-              <div class="qr-sm"><img src="images/wechat-1.png" alt="WeChat QR" onerror="this.remove()"><span>Scan to add on WeChat</span></div>
+              <div class="qr-sm"><img src="images/wechat-1.png" alt="WeChat QR" onerror="this.remove()"><span data-i18n="3">Scan to add on WeChat</span></div>
             </div>
           </div>
           <div class="person">
-            <img class="avatar" src="images/avatar-2.jpg" alt="" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Crect%20width=%2280%22%20height=%2280%22%20fill=%22%23efe3c8%22/%3E%3Ccircle%20cx=%2240%22%20cy=%2232%22%20r=%2214%22%20fill=%22%23cbb98f%22/%3E%3Cpath%20d=%22M16%2070c0-13%2010-20%2024-20s24%207%2024%2020z%22%20fill=%22%23cbb98f%22/%3E%3C/svg%3E'">
+            <img class="avatar" src="images/avatar-2.jpg" alt="Juana" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Crect%20width=%2280%22%20height=%2280%22%20fill=%22%23efe3c8%22/%3E%3Ccircle%20cx=%2240%22%20cy=%2232%22%20r=%2214%22%20fill=%22%23cbb98f%22/%3E%3Cpath%20d=%22M16%2070c0-13%2010-20%2024-20s24%207%2024%2020z%22%20fill=%22%23cbb98f%22/%3E%3C/svg%3E'">
             <div class="pinfo">
-              <h4>Travel consultant</h4>
-              <div class="role">Travel consultant</div>
+              <h4>Juana</h4>
+              <div class="role" data-i18n="2">Travel consultant</div>
               <a href="mailto:15028383508@163.com">✉️ 15028383508@163.com</a>
-              <div class="qr-sm"><img src="images/wechat-2.png" alt="WeChat QR" onerror="this.remove()"><span>Scan to add on WeChat</span></div>
+              <div class="qr-sm"><img src="images/wechat-2.png" alt="WeChat QR" onerror="this.remove()"><span data-i18n="3">Scan to add on WeChat</span></div>
             </div>
           </div>
         </div>
@@ -602,35 +610,36 @@
 
       <!-- Email form (FormSubmit.co: replace the email in the action, then submit once to activate) -->
       <form class="cform" action="https://formsubmit.co/jajanatalia1@gmail.com" method="POST">
-        <h3>Write me your trip</h3>
-        <p class="hint">Fill this in and I'll get back to you by email.</p>
+        <h3 data-i18n="109">Write me your trip</h3>
+        <p class="hint" data-i18n="110">Fill this in and I'll get back to you by email.</p>
         <input type="hidden" name="_subject" value="New China trip enquiry — Magic China">
         <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="language" id="fLang" value="English">
         <input type="text" name="_honey" style="display:none">
-        <label>Tour you're interested in
-          <input type="text" name="tour" id="fTour" placeholder="Pick a tour above, or leave blank">
+        <label><span data-i18n="111">Tour you're interested in</span>
+          <input type="text" name="tour" id="fTour" data-i18n-ph="0" placeholder="Pick a tour above, or leave blank">
         </label>
         <div class="frow">
-          <label>Name
-            <input type="text" name="name" id="fName" placeholder="Your name" required>
+          <label><span data-i18n="112">Name</span>
+            <input type="text" name="name" id="fName" data-i18n-ph="1" placeholder="Your name" required>
           </label>
-          <label>Email
-            <input type="email" name="email" placeholder="you@email.com" required>
+          <label><span data-i18n="113">Email</span>
+            <input type="email" name="email" data-i18n-ph="2" placeholder="you@email.com" required>
           </label>
         </div>
         <div class="frow">
-          <label>Travel dates
-            <input type="text" name="travel dates" placeholder="e.g. May 2026, 10 days">
+          <label><span data-i18n="114">Travel dates</span>
+            <input type="text" name="travel dates" data-i18n-ph="3" placeholder="e.g. May 2026, 10 days">
           </label>
-          <label>Travelers
-            <input type="text" name="travelers" placeholder="e.g. 2 adults">
+          <label><span data-i18n="115">Travelers</span>
+            <input type="text" name="travelers" data-i18n-ph="4" placeholder="e.g. 2 adults">
           </label>
         </div>
-        <label>Anything else? (interests, budget, questions)
-          <textarea name="message" id="fMsg" rows="4" placeholder="Tell me what you'd love to see..."></textarea>
+        <label><span data-i18n="116">Anything else? (interests, budget, questions)</span>
+          <textarea name="message" id="fMsg" rows="4" data-i18n-ph="5" placeholder="Tell me what you'd love to see..."></textarea>
         </label>
-        <button class="btn btn-primary" type="submit">Send my enquiry →</button>
-        <p class="priv">Your details are only used to reply to your enquiry.</p>
+        <button class="btn btn-primary" type="submit" data-i18n="117">Send my enquiry →</button>
+        <p class="priv" data-i18n="118">Your details are only used to reply to your enquiry.</p>
       </form>
     </div>
   </div>
@@ -640,10 +649,10 @@
   <div class="wrap">
     <div class="fwordmark">Magic <span>China</span></div>
     <div class="fnav">
-      <a href="#top">Top</a><a href="#routes">Tours</a><a href="#custom">Custom</a><a href="about.html">About us</a><a href="#contact">Contact</a>
+      <a href="#top" data-i18n="119">Top</a><a href="#routes" data-i18n="4">Tours</a><a href="#custom" data-i18n="120">Custom</a><a href="about.html" data-i18n="0">About us</a><a href="#contact" data-i18n="5">Contact</a>
     </div>
-    <div>© 2026 Magic China · Custom travel itineraries for foreign travelers</div>
-    <div class="disc">Independent travel-planning service. Not affiliated with any government body. Recommendations may include partner links. Photos are placeholder stock images.</div>
+    <div data-i18n="121">© 2026 Magic China · Custom travel itineraries for foreign travelers</div>
+    <div class="disc" data-i18n="122">Independent travel-planning service. Not affiliated with any government body. Recommendations may include partner links. Photos are placeholder stock images.</div>
   </div>
 </footer>
 
@@ -660,8 +669,8 @@
       <div id="mHi"></div>
       <div id="mInc"></div>
       <div id="mExc"></div>
-      <div class="mprice">Price: <b>Price on request</b></div>
-      <button class="btn btn-primary" id="mEnquire">Enquire about this tour →</button>
+      <div class="mprice" data-i18n="123">Price: <b data-i18n="40">Price on request</b></div>
+      <button class="btn btn-primary" id="mEnquire" data-i18n="124">Enquire about this tour →</button>
     </div>
   </div>
 </div>
@@ -780,6 +789,10 @@ var TOURS = {
 
 // ---- Detail modal + enquiry pre-fill ----
 (function(){
+  var UI={en:{hi:'Highlights',inc:'What’s included',exc:'Not included',msg:function(t){return 'I’d like details and a quote for the "'+t+'" tour.';}},
+          es:{hi:'Lo más destacado',inc:'Qué incluye',exc:'No incluye',msg:function(t){return 'Me gustaría recibir detalles y un presupuesto del tour "'+t+'".';}}};
+  function ui(){ return UI[window.LANG==='es'?'es':'en']; }
+  function tour(id){ var t=TOURS[id]; if(!t) return null; var x=(window.LANG==='es'&&window.TOURS_ES)?TOURS_ES[id]:null; if(!x) return t; var o={},k; for(k in t) o[k]=t[k]; for(k in x) o[k]=x[k]; return o; }
   var modal=document.getElementById('tourModal');
   var current=null, galTimer=null;
   var GALLERIES={
@@ -810,7 +823,7 @@ var TOURS = {
     return h+'</ul>';
   }
   function openModal(id){
-    var t=TOURS[id]; if(!t) return; current=id;
+    var t=tour(id); if(!t) return; current=id;
     var media=document.getElementById('mMedia');
     media.style.backgroundImage='';
     var photos=photosFor(id,t.img), gh='<div class="mgal">';
@@ -823,18 +836,18 @@ var TOURS = {
     document.getElementById('mTitle').textContent=t.title;
     document.getElementById('mMeta').textContent=t.meta;
     document.getElementById('mNote').innerHTML = t.note ? '<div class="mmeta">'+t.note+'</div>' : '';
-    document.getElementById('mHi').innerHTML  = (t.highlights&&t.highlights.length)?('<h4>Highlights</h4>'+list(t.highlights)):'';
-    document.getElementById('mInc').innerHTML = (t.includes&&t.includes.length)?('<h4>What’s included</h4>'+list(t.includes)):'';
-    document.getElementById('mExc').innerHTML = (t.excludes&&t.excludes.length)?('<h4>Not included</h4>'+list(t.excludes,'excl')):'';
+    document.getElementById('mHi').innerHTML  = (t.highlights&&t.highlights.length)?('<h4>'+ui().hi+'</h4>'+list(t.highlights)):'';
+    document.getElementById('mInc').innerHTML = (t.includes&&t.includes.length)?('<h4>'+ui().inc+'</h4>'+list(t.includes)):'';
+    document.getElementById('mExc').innerHTML = (t.excludes&&t.excludes.length)?('<h4>'+ui().exc+'</h4>'+list(t.excludes,'excl')):'';
     modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
     document.body.style.overflow='hidden';
   }
   function closeModal(){ if(galTimer){clearInterval(galTimer);galTimer=null;} modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
   function enquire(id){
-    var t=TOURS[id]; if(!t) return;
-    var tour=document.getElementById('fTour'); var msg=document.getElementById('fMsg');
-    if(tour) tour.value=t.title;
-    if(msg && !msg.value.trim()){ msg.value='I’d like details and a quote for the "'+t.title+'" tour.'; }
+    var t=tour(id); if(!t) return;
+    var tourEl=document.getElementById('fTour'); var msg=document.getElementById('fMsg');
+    if(tourEl) tourEl.value=t.title;
+    if(msg && !msg.value.trim()){ msg.value=ui().msg(t.title); }
     closeModal();
     var c=document.getElementById('contact'); if(c) c.scrollIntoView({behavior:'smooth'});
     setTimeout(function(){ var f=document.getElementById('fName'); if(f) f.focus(); }, 450);
@@ -857,5 +870,220 @@ var TOURS = {
 
 </script>
 
+<script>
+// ---- Spanish translations: [English, Español] ----
+window.I18N=[["About us","Sobre nosotros"],
+  ["Ready to explore China?","¿Te animas a descubrir China?"],
+  ["Travel consultant","Asesora de viajes"],
+  ["Scan to add on WeChat","Escanea para añadirme en WeChat"],
+  ["Tours","Tours"],
+  ["Contact","Contacto"],
+  ["Most Popular","Más popular"],
+  ["Classic Shanghai Day Tour","Shanghái clásico en un día"],
+  ["Shanghai · 1 day &nbsp;·&nbsp; <b>Price on request</b>","Shanghái · 1 día &nbsp;·&nbsp; <b>Precio a consultar</b>"],
+  ["The Bund, Lujiazui skyline, Shanghai Tower, Yu Garden and an evening Huangpu River cruise — the city's icons in a day.","El Bund, el skyline de Lujiazui, la Torre de Shanghái, el Jardín Yuyuan y un crucero nocturno por el río Huangpu: los iconos de la ciudad en un día."],
+  ["Enquire now →","Consultar ahora →"],
+  ["See all tours","Ver todos los tours"],
+  ["Featured This Month","Destacado del mes"],
+  ["Tianmen Mountain","Montaña Tianmen"],
+  ["Zhangjiajie · 1 day &nbsp;·&nbsp; <b>Price on request</b>","Zhangjiajie · 1 día &nbsp;·&nbsp; <b>Precio a consultar</b>"],
+  ["Cable car, Tianmen Cave, the 999 Stairway, Guigu cliff plank road and the famous glass walkway.","Teleférico, la Cueva Tianmen, la escalera de 999 peldaños, la pasarela de Guigu colgada del acantilado y la famosa pasarela de cristal."],
+  ["Best Value","Más económico"],
+  ["Shanghai in a Snapshot","Shanghái en un vistazo"],
+  ["Shanghai · 2.5 hours &nbsp;·&nbsp; <b>Price on request</b>","Shanghái · 2,5 horas &nbsp;·&nbsp; <b>Precio a consultar</b>"],
+  ["Yu Garden, the City God Temple bazaar, the Bund and the Lujiazui skyline — the city's icons in just 2.5 hours.","El Jardín Yuyuan, el bazar del Templo del Dios de la Ciudad, el Bund y el skyline de Lujiazui: los iconos de la ciudad en solo 2,5 horas."],
+  ["Our tours","Nuestros tours"],
+  ["Guided tours, all sorted for you","Tours guiados, todo organizado para ti"],
+  ["Ready-to-book tours in Beijing, Zhangjiajie, Shanghai and Sichuan — tickets, transfers and an English- or Spanish-speaking guide included, so you just show up and enjoy. Tap any tour for details.","Tours listos para reservar en Pekín, Zhangjiajie, Shanghái y Sichuan, con entradas, traslados y guía de habla hispana incluidos: tú solo tienes que llegar y disfrutar. Toca cualquier tour para ver los detalles."],
+  ["All tours","Todos"],
+  ["Nature","Naturaleza"],
+  ["Heritage","Patrimonio"],
+  ["Modern","Moderno"],
+  ["1-Day Tour","Tour de 1 día"],
+  ["2-Day Tour","Tour de 2 días"],
+  ["3-Day Tour","Tour de 3 días"],
+  ["Express","Exprés"],
+  ["Ticket + Guide","Entrada + guía"],
+  ["1 day","1 día"],
+  ["2 days","2 días"],
+  ["3 days","3 días"],
+  ["2.5 hrs","2,5 h"],
+  ["Thu &amp; Sun","Jue y dom"],
+  ["Wed &amp; Sat","Mié y sáb"],
+  ["Mon &amp; Fri","Lun y vie"],
+  ["Daily","Diario"],
+  ["Price on request","Precio a consultar"],
+  ["View details →","Ver detalles →"],
+  ["Zhangjiajie National Forest Park","Parque Forestal Nacional de Zhangjiajie"],
+  ["Avatar Forest Park Highlights","Lo mejor del Parque Forestal de Avatar"],
+  ["Bailong Elevator · Yuanjiajie · Tianzi Mountain · Ten-Mile Gallery · Golden Whip Stream.","Ascensor Bailong · Yuanjiajie · Monte Tianzi · Galería de las Diez Millas · Arroyo del Látigo Dorado."],
+  ["<b>Includes:</b> park ticket · park shuttle · hotel pick-up &amp; drop-off · English guide.","<b>Incluye:</b> entrada al parque · autobús del parque · recogida y regreso al hotel · guía en español."],
+  ["Tianmen Mountain &amp; Glass Walkway","Montaña Tianmen y pasarela de cristal"],
+  ["Cable car · Tianmen Cave · 999 Stairway · Guigu cliff plank road · glass walkway.","Teleférico · Cueva Tianmen · escalera de 999 peldaños · pasarela de Guigu · pasarela de cristal."],
+  ["<b>Includes:</b> hotel pick-up · park ticket · round-trip cable car · park shuttle · English guide.","<b>Incluye:</b> recogida en el hotel · entrada al parque · teleférico ida y vuelta · autobús del parque · guía en español."],
+  ["Forest Park · Tianmen · Glass Bridge","Parque Forestal · Tianmen · Puente de cristal"],
+  ["Zhangjiajie in Full","Zhangjiajie completo"],
+  ["<b>Day 1:</b> Forest Park highlights.<br><b>Day 2:</b> Tianmen Mountain loop · Grand Canyon Glass Bridge.","<b>Día 1:</b> lo mejor del Parque Forestal.<br><b>Día 2:</b> circuito de la Montaña Tianmen · Puente de cristal del Gran Cañón."],
+  ["<b>Includes:</b> 3 park tickets · park shuttles · transfers · English guide.","<b>Incluye:</b> 3 entradas a parques · autobuses de los parques · traslados · guía en español."],
+  ["Shanghai · Full day","Shanghái · Día completo"],
+  ["City God Temple · The Bund · Lujiazui · Shanghai Tower · Huangpu River cruise.","Templo del Dios de la Ciudad · el Bund · Lujiazui · Torre de Shanghái · crucero por el río Huangpu."],
+  ["<b>Includes:</b> transfers · English guide · Shanghai Tower · Huangpu River cruise.","<b>Incluye:</b> traslados · guía en español · Torre de Shanghái · crucero por el río Huangpu."],
+  ["Shanghai · Express tour","Shanghái · Tour exprés"],
+  ["Yu Garden · City God Temple · The Bund · Lujiazui skyline — in 2.5 hours.","Jardín Yuyuan · Templo del Dios de la Ciudad · el Bund · skyline de Lujiazui, en 2,5 horas."],
+  ["<b>Includes:</b> transfers · English guide.<br><span class=\"excl\">Excludes: attraction entrance tickets.</span>","<b>Incluye:</b> traslados · guía en español.<br><span class=\"excl\">No incluye: entradas a las atracciones.</span>"],
+  ["Sichuan · Leshan &amp; Emei","Sichuan · Leshan y Emei"],
+  ["Leshan Buddha &amp; Mount Emei","Buda de Leshan y Monte Emei"],
+  ["UNESCO double feature — the Leshan Giant Buddha by boat, then Mount Emei's Golden Summit by cable car.","Doble Patrimonio de la UNESCO: el Buda Gigante de Leshan en barco y la Cumbre Dorada del Monte Emei en teleférico."],
+  ["<b>Includes:</b> A/C vehicle · hotel pickup · English guide · admission (Emei &amp; Leshan boat).","<b>Incluye:</b> vehículo con aire acondicionado · recogida en el hotel · guía en español · entradas (Emei y barco de Leshan)."],
+  ["Sichuan · Panda &amp; Leshan","Sichuan · Pandas y Leshan"],
+  ["Panda Base &amp; Leshan Buddha","Base de pandas y Buda de Leshan"],
+  ["Early panda viewing, then the Leshan Giant Buddha — two World Heritage Sites in one relaxed day.","Pandas a primera hora y después el Buda Gigante de Leshan: dos Patrimonios de la Humanidad en un día tranquilo."],
+  ["<b>Includes:</b> A/C vehicle · hotel pickup · English guide · admission.","<b>Incluye:</b> vehículo con aire acondicionado · recogida en el hotel · guía en español · entradas."],
+  ["Sichuan · Panda &amp; Dujiangyan","Sichuan · Pandas y Dujiangyan"],
+  ["Panda Base &amp; Dujiangyan","Base de pandas y Dujiangyan"],
+  ["See red pandas in the treetops, then the 2,300-year-old Dujiangyan Irrigation System (UNESCO).","Pandas rojos en las copas de los árboles y después el Sistema de Irrigación de Dujiangyan, de 2.300 años de antigüedad (UNESCO)."],
+  ["Chengdu · Panda Base","Chengdu · Base de pandas"],
+  ["Panda Base Ticket + Commentary","Entrada a la Base de pandas + explicación"],
+  ["Entry ticket to the Chengdu Giant Panda Breeding Research Base + 2-hour English commentary + earpiece.","Entrada a la Base de Investigación y Cría del Panda Gigante de Chengdu + 2 horas de explicación en inglés + auricular."],
+  ["<b>Includes:</b> Panda Base ticket · 2-hour English commentary · earpiece. Meet 08:30, South Gate.","<b>Incluye:</b> entrada a la Base de pandas · 2 horas de explicación en inglés · auricular. Encuentro a las 08:30 en la Puerta Sur."],
+  ["Beijing · Private car","Pekín · Coche privado"],
+  ["Beijing Classic · 3 Days","Pekín clásico · 3 días"],
+  ["<b>D1:</b> Tian'anmen · Forbidden City · Jingshan.<br><b>D2:</b> Mutianyu Great Wall · hutong stay.<br><b>D3:</b> Olympic Park · Temple of Heaven.","<b>D1:</b> Tiananmén · Ciudad Prohibida · Jingshan.<br><b>D2:</b> Gran Muralla de Mutianyu · noche en un hutong.<br><b>D3:</b> Parque Olímpico · Templo del Cielo."],
+  ["<b>Includes:</b> private car &amp; driver · English guide · hotel pick-up.","<b>Incluye:</b> coche privado con conductor · guía en español · recogida en el hotel."],
+  ["Beijing Culture &amp; Gardens · 3 Days","Cultura y jardines de Pekín · 3 días"],
+  ["<b>D1:</b> National Museum · Qianmen &amp; Dashilan · Liulichang.<br><b>D2:</b> Summer Palace · hutongs · Confucius Temple.<br><b>D3:</b> Ming Tombs · Old Summer Palace.","<b>D1:</b> Museo Nacional · Qianmen y Dashilan · Liulichang.<br><b>D2:</b> Palacio de Verano · hutongs · Templo de Confucio.<br><b>D3:</b> Tumbas Ming · Antiguo Palacio de Verano."],
+  ["Beijing Highlights · 2 Days","Lo mejor de Pekín · 2 días"],
+  ["<b>D1:</b> Tian'anmen · Forbidden City · Jingshan · Drum Tower &amp; Shichahai.<br><b>D2:</b> Mutianyu Great Wall, past the Bird's Nest &amp; Water Cube.","<b>D1:</b> Tiananmén · Ciudad Prohibida · Jingshan · Torre del Tambor y Shichahai.<br><b>D2:</b> Gran Muralla de Mutianyu, pasando por el Nido de Pájaro y el Cubo de Agua."],
+  ["Imperial Gardens &amp; Hutongs · 2 Days","Jardines imperiales y hutongs · 2 días"],
+  ["<b>D1:</b> Summer Palace · Old Summer Palace · hutong cafés · Lama Temple.<br><b>D2:</b> Temple of Heaven · Qianmen &amp; Dashilan · Peking Opera.","<b>D1:</b> Palacio de Verano · Antiguo Palacio de Verano · cafés en hutongs · Templo de los Lamas.<br><b>D2:</b> Templo del Cielo · Qianmen y Dashilan · Ópera de Pekín."],
+  ["Gubei Water Town &amp; Simatai · 2 Days","Pueblo acuático de Gubei y Simatai · 2 días"],
+  ["<b>D1:</b> Gubei Water Town · Simatai Great Wall night views · overnight in town.<br><b>D2:</b> Quiet morning in the water town, then Confucius Temple &amp; Imperial College.","<b>D1:</b> Pueblo acuático de Gubei · vistas nocturnas de la Gran Muralla de Simatai · noche en el pueblo.<br><b>D2:</b> Mañana tranquila en el pueblo y después el Templo de Confucio y el Colegio Imperial."],
+  ["Old Beijing &amp; Hutongs · 2 Days","El viejo Pekín y sus hutongs · 2 días"],
+  ["<b>D1:</b> National Museum · Qianmen &amp; Dashilan · Prince Gong's Mansion · Houhai.<br><b>D2:</b> Confucius Temple · Ditan Park · Liulichang calligraphy.","<b>D1:</b> Museo Nacional · Qianmen y Dashilan · Mansión del Príncipe Gong · Houhai.<br><b>D2:</b> Templo de Confucio · Parque Ditan · caligrafía en Liulichang."],
+  ["Custom planning","Viajes a medida"],
+  ["Don't see your perfect trip?","¿No encuentras tu viaje ideal?"],
+  ["Tell me your dates, pace and interests, and I'll design a completely custom itinerary built around you. Here's how it works:","Cuéntame tus fechas, tu ritmo y tus intereses, y diseñaré un itinerario totalmente a tu medida. Así funciona:"],
+  ["Tell me your dream","Cuéntame tu sueño"],
+  ["Your dates, budget, must-sees and travel style.","Tus fechas, presupuesto, imprescindibles y estilo de viaje."],
+  ["I craft your route","Diseño tu ruta"],
+  ["A day-by-day plan with handpicked hotels &amp; tickets.","Un plan día a día con hoteles y entradas seleccionados."],
+  ["Travel with confidence","Viaja con tranquilidad"],
+  ["On-the-go guide, payment &amp; language tips, chat support.","Guía práctica, consejos de pago e idioma, y asistencia por chat."],
+  ["Enquire about a custom trip →","Pide tu viaje a medida →"],
+  ["Why travelers choose me","Por qué me eligen los viajeros"],
+  ["A local who speaks your language","Gente local que habla tu idioma"],
+  ["Truly personal","Totalmente personal"],
+  ["Built around your pace, taste and budget — never a copy-paste template.","Adaptado a tu ritmo, tus gustos y tu presupuesto, nunca una plantilla copiada."],
+  ["Local insider","Conocimiento local"],
+  ["Beyond the tourist traps: real food, real neighborhoods, real China.","Más allá de las trampas para turistas: comida auténtica, barrios auténticos, la China real."],
+  ["Zero stress","Cero estrés"],
+  ["Set up Alipay, WeChat, eSIM and VPN before you even land.","Configura Alipay, WeChat, eSIM y VPN antes incluso de aterrizar."],
+  ["Fast turnaround","Respuesta rápida"],
+  ["Your draft itinerary in 2–3 days, revisions until it's perfect.","Tu borrador de itinerario en 2–3 días, con cambios hasta que quede perfecto."],
+  ["Tell me your dates and what you'd love to see. I'll reply with a plan and a quote — no commitment.","Cuéntame tus fechas y qué te gustaría ver. Te responderé con un plan y un presupuesto, sin compromiso."],
+  ["Write me your trip","Cuéntame tu viaje"],
+  ["Fill this in and I'll get back to you by email.","Rellena el formulario y te responderé por correo."],
+  ["Tour you're interested in","Tour que te interesa"],
+  ["Name","Nombre"],
+  ["Email","Correo electrónico"],
+  ["Travel dates","Fechas del viaje"],
+  ["Travelers","Viajeros"],
+  ["Anything else? (interests, budget, questions)","¿Algo más? (intereses, presupuesto, preguntas)"],
+  ["Send my enquiry →","Enviar mi consulta →"],
+  ["Your details are only used to reply to your enquiry.","Tus datos solo se usan para responder a tu consulta."],
+  ["Top","Inicio"],
+  ["Custom","A medida"],
+  ["© 2026 Magic China · Custom travel itineraries for foreign travelers","© 2026 Magic China · Itinerarios de viaje a medida para viajeros extranjeros"],
+  ["Independent travel-planning service. Not affiliated with any government body. Recommendations may include partner links. Photos are placeholder stock images.","Servicio independiente de planificación de viajes. Sin vínculo con ningún organismo gubernamental. Las recomendaciones pueden incluir enlaces de socios. Las fotos son imágenes de archivo provisionales."],
+  ["Price: <b>Price on request</b>","Precio: <b>Precio a consultar</b>"],
+  ["Enquire about this tour →","Consultar este tour →"]];
+window.I18N_PH=[["Pick a tour above, or leave blank","Elige un tour de arriba o déjalo en blanco"],
+  ["Your name","Tu nombre"],
+  ["you@email.com","tu@correo.com"],
+  ["e.g. May 2026, 10 days","p. ej. mayo de 2026, 10 días"],
+  ["e.g. 2 adults","p. ej. 2 adultos"],
+  ["Tell me what you'd love to see...","Cuéntame qué te gustaría ver..."]];
+window.I18N_TITLE="Magic China — Itinerarios a medida por China para viajeros extranjeros";
+
+var TOURS_ES={
+  'sh-day': {cat:'Shanghái · Día completo', title:'Shanghái clásico en un día', meta:'Shanghái · 1 día · Precio a consultar', note:'Salidas diarias · recogida en el hotel incluida',
+    highlights:['El Shanghái antiguo y moderno en un solo día','Sube a la Torre de Shanghái para disfrutar de vistas panorámicas','Crucero nocturno por el río Huangpu frente al skyline iluminado','Paseo por el Jardín Yuyuan y el bazar del Templo del Dios de la Ciudad'],
+    includes:['Traslados privados con aire acondicionado','Guía de habla hispana','Entrada a la Torre de Shanghái','Crucero por el río Huangpu']},
+  'sh-express': {cat:'Shanghái · Exprés', title:'Shanghái en un vistazo (2,5 h)', meta:'Shanghái · 2,5 horas · Precio a consultar', note:'Perfecto para una escala o un primer vistazo rápido',
+    highlights:['Jardín Yuyuan y bazar del Templo del Dios de la Ciudad','El paseo del Bund','Mirador del skyline de Lujiazui'],
+    includes:['Traslados privados','Guía de habla hispana'], excludes:['Entradas a las atracciones']},
+  'zjj-forest': {cat:'Zhangjiajie · 1 día', title:'Lo mejor del Parque Forestal de Avatar', meta:'Zhangjiajie · 1 día · Precio a consultar', note:'Parque Forestal Nacional de Zhangjiajie',
+    highlights:['Ascensor Bailong hasta lo alto de los acantilados','Yuanjiajie: las montañas flotantes de «Avatar»','Monte Tianzi y la Galería de las Diez Millas','Paseo por el valle del Arroyo del Látigo Dorado'],
+    includes:['Entrada al parque','Autobús del parque','Recogida y regreso al hotel (dentro de Zhangjiajie)','Guía de habla hispana'],
+    excludes:['Ascensor Bailong','Teleférico del Monte Tianzi','Minitren']},
+  'zjj-tianmen': {cat:'Zhangjiajie · 1 día', title:'Montaña Tianmen y pasarela de cristal', meta:'Zhangjiajie · 1 día · Precio a consultar',
+    highlights:['Uno de los teleféricos más largos del mundo','La Cueva Tianmen y la escalera de 999 peldaños','La pasarela de Guigu colgada del acantilado','La famosa pasarela de cristal'],
+    includes:['Recogida y regreso al hotel','Entrada al parque','Teleférico ida y vuelta','Autobús del parque','Guía de habla hispana']},
+  'zjj-2day': {cat:'Zhangjiajie · 2 días', title:'Zhangjiajie completo · 2 días', meta:'3 parques · 2 días · Precio a consultar',
+    highlights:['Día 1: Ascensor Bailong, Yuanjiajie, Monte Tianzi y Galería de las Diez Millas','Día 2: circuito de la Montaña Tianmen','Día 2: Puente de cristal del Gran Cañón'],
+    includes:['3 entradas a parques','Autobuses de los parques','Traslados dentro de Zhangjiajie','Guía de habla hispana'],
+    excludes:['Ascensor Bailong','Teleférico del Monte Tianzi','Transporte en el Gran Cañón (5 de 7)']},
+  'sc-leshan-emei': {cat:'Sichuan · Jue y dom', title:'Excursión al Buda Gigante de Leshan y el Monte Emei', meta:'Sichuan · 1 día · Precio a consultar', note:'Salidas: todos los jueves y domingos',
+    highlights:['Doble Patrimonio de la UNESCO: lo esencial de Leshan en un día','Recorre el río Min en barco para ver el Buda desde un ángulo único','Sube en teleférico a la Cumbre Dorada del Monte Emei'],
+    includes:['Vehículo con aire acondicionado','Recogida en el hotel','Guía de habla hispana','Entradas: Monte Emei y barco de Leshan']},
+  'sc-panda-leshan': {cat:'Sichuan · Mié y sáb', title:'Base de pandas, Buda de Leshan y sabores de Sichuan', meta:'Sichuan · 1 día · Precio a consultar', note:'Salidas: todos los miércoles y sábados',
+    highlights:['Pandas a primera hora para evitar las multitudes','Dos de los Patrimonios de la Humanidad más icónicos de China en un día','Visitas cómodas, sin subidas exigentes'],
+    includes:['Vehículo con aire acondicionado','Recogida en el hotel','Guía de habla hispana','Entradas']},
+  'sc-panda-dujiangyan': {cat:'Sichuan · Lun y vie', title:'Excursión a la Base de pandas y Dujiangyan', meta:'Sichuan · 1 día · Precio a consultar', note:'Salidas: todos los lunes y viernes',
+    highlights:['Descubre pandas rojos en las copas de los árboles','Admira el antiguo Sistema de Irrigación de Dujiangyan (UNESCO)','Conoce esta maravilla de la ingeniería de 2.300 años'],
+    includes:['Vehículo con aire acondicionado','Recogida en el hotel','Guía de habla hispana','Entradas']},
+  'sc-panda-ticket': {cat:'Chengdu · Diario', title:'Entrada a la Base de pandas de Chengdu + explicación en inglés', meta:'Chengdu · diario 08:30 · Precio a consultar', note:'Salidas diarias · punto de encuentro: Puerta Sur de la Base de pandas de Chengdu · 08:30',
+    highlights:['Entrada a la Base de Investigación y Cría del Panda Gigante de Chengdu','2 horas de explicación en inglés','Auricular incluido'],
+    includes:['Entrada a la Base de pandas','2 horas de explicación en inglés','Auricular']},
+  'bj-classic-3d': {cat:'Pekín · Coche privado · 3 días', title:'Pekín clásico · 3 días', meta:'Pekín · 3 días · Precio a consultar',
+    highlights:['Día 1: Plaza de Tiananmén, la Ciudad Prohibida y el Parque Jingshan','Día 2: Gran Muralla de Mutianyu y noche en los hutongs','Día 3: Parque Olímpico (Nido de Pájaro) y Templo del Cielo']},
+  'bj-culture-3d': {cat:'Pekín · Coche privado · 3 días', title:'Cultura y jardines de Pekín · 3 días', meta:'Pekín · 3 días · Precio a consultar',
+    highlights:['Día 1: Museo Nacional, Qianmen y Dashilan, y la calle de antigüedades Liulichang','Día 2: Palacio de Verano, hutong Wudaoying, Templo de Confucio y Colegio Imperial','Día 3: las Tumbas Ming y el Antiguo Palacio de Verano']},
+  'bj-highlights-2d': {cat:'Pekín · Coche privado · 2 días', title:'Lo mejor de Pekín · 2 días', meta:'Pekín · 2 días · Precio a consultar',
+    highlights:['Día 1: Plaza de Tiananmén, Ciudad Prohibida, Parque Jingshan, Torre del Tambor y Shichahai','Día 2: Gran Muralla de Mutianyu, volviendo por el Nido de Pájaro y el Cubo de Agua']},
+  'bj-gardens-2d': {cat:'Pekín · Coche privado · 2 días', title:'Jardines imperiales y hutongs · 2 días', meta:'Pekín · 2 días · Precio a consultar',
+    highlights:['Día 1: Palacio de Verano, ruinas del Antiguo Palacio de Verano, hutong Wudaoying, Templo de los Lamas y un café en un hutong','Día 2: Templo del Cielo, calle Qianmen y Dashilan, Zhengyangmen y un espectáculo de Ópera de Pekín']},
+  'bj-gubei-2d': {cat:'Pekín · Coche privado · 2 días', title:'Pueblo acuático de Gubei y Simatai · 2 días', meta:'Pekín · 2 días · Precio a consultar', note:'Incluye una noche en el pueblo acuático de Gubei',
+    highlights:['Día 1: pueblo acuático de Gubei, subida a la Gran Muralla de Simatai para ver el espectáculo de luces nocturno y noche en el pueblo','Día 2: mañana tranquila en el pueblo, regreso a la ciudad, Templo de Confucio y Colegio Imperial'],
+    excludes:['Entradas a las atracciones, hotel y comidas']},
+  'bj-oldbeijing-2d': {cat:'Pekín · Coche privado · 2 días', title:'El viejo Pekín y sus hutongs · 2 días', meta:'Pekín · 2 días · Precio a consultar',
+    highlights:['Día 1: Museo Nacional, Qianmen y Dashilan, Mansión del Príncipe Gong y lago Houhai','Día 2: Templo de Confucio y Colegio Imperial, Parque Ditan y calle Liulichang con experiencia de caligrafía']}
+};
+// Beijing private-car tours share the same inclusions
+for(var _k in TOURS_ES){ if(_k.indexOf('bj-')===0){ var _t=TOURS_ES[_k];
+  if(!_t.note) _t.note='Tour privado con conductor · ritmo diario flexible';
+  if(!_t.includes) _t.includes=['Coche privado con conductor','Guía de habla hispana','Recogida y regreso al hotel','Itinerario diario flexible'];
+  if(!_t.excludes) _t.excludes=['Entradas a las atracciones y comidas']; } }
+
+// ---- Language switch (EN / ES) ----
+(function(){
+  var D=window.I18N||[], PH=window.I18N_PH||[];
+  function initial(){
+    try{
+      var q=new URLSearchParams(location.search).get('lang'); if(q==='en'||q==='es') return q;
+      var s=localStorage.getItem('mc-lang'); if(s==='en'||s==='es') return s;
+    }catch(e){}
+    return /^es/i.test(navigator.language||'')?'es':'en';
+  }
+  function apply(l){
+    var es=(l==='es'), i, els;
+    document.documentElement.lang=l; window.LANG=l;
+    els=document.querySelectorAll('[data-i18n]');
+    for(i=0;i<els.length;i++){ var el=els[i]; if(el._en==null) el._en=el.innerHTML;
+      var p=D[+el.getAttribute('data-i18n')], v=(es&&p)?p[1]:el._en; if(el.innerHTML!==v) el.innerHTML=v; }
+    els=document.querySelectorAll('[data-i18n-ph]');
+    for(i=0;i<els.length;i++){ var f=els[i]; if(f._en==null) f._en=f.placeholder;
+      var q=PH[+f.getAttribute('data-i18n-ph')]; f.placeholder=(es&&q)?q[1]:f._en; }
+    if(document._enTitle==null) document._enTitle=document.title;
+    document.title=(es&&window.I18N_TITLE)?window.I18N_TITLE:document._enTitle;
+    var b=document.querySelectorAll('.lang button');
+    for(i=0;i<b.length;i++) b[i].setAttribute('aria-pressed', String(b[i].getAttribute('data-lang')===l));
+    var fl=document.getElementById('fLang'); if(fl) fl.value=es?'Español':'English';
+    try{ localStorage.setItem('mc-lang',l); }catch(e){}
+  }
+  document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('.lang button'); if(t) apply(t.getAttribute('data-lang')); });
+  apply(initial());
+})();
+</script>
 </body>
 </html>
