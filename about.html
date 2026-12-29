@@ -83,6 +83,8 @@
   .person .pinfo .role{color:var(--muted);font-size:12.5px;margin-bottom:9px}
   .person .pinfo>a{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600;font-size:14px;word-break:break-all}
   .person .pinfo>a:hover{color:var(--primary-d)}
+  .person .pinfo>a.wa{display:flex;width:fit-content;margin-top:10px;padding:8px 14px;border-radius:999px;background:#0b7a55;color:#fff;font-size:14px}
+  .person .pinfo>a.wa:hover{background:#075e41;color:#fff}
   .person .qr-sm{margin-top:12px;display:flex;align-items:center;gap:10px}
   .person .qr-sm img{width:84px;height:84px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff;flex:none}
   .person .qr-sm span{font-size:11.5px;color:var(--muted)}
@@ -173,7 +175,8 @@
         <div class="pinfo">
           <h4>Natalia</h4>
           <div class="role" data-i18n="2">Travel consultant</div>
-          <a href="mailto:jajanatalia1@gmail.com">✉️ jajanatalia1@gmail.com</a>
+          <a href="mailto:info@magicchinatravel.com">✉️ info@magicchinatravel.com</a>
+          <a class="wa" href="https://wa.me/34635189698?text=Hi%20Natalia%21%20I%20found%20you%20on%20the%20Magic%20China%20website%20and%20I%27d%20like%20some%20information%20about%20travelling%20to%20China." data-href-es="https://wa.me/34635189698?text=%C2%A1Hola%2C%20Natalia%21%20Os%20he%20encontrado%20en%20la%20web%20de%20Magic%20China%20y%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20para%20viajar%20a%20China." target="_blank" rel="noopener">💬 <span data-i18n="26">Chat on WhatsApp</span></a>
           <div class="qr-sm"><img src="images/wechat-1.png" alt="WeChat QR" onerror="this.remove()"><span data-i18n="3">Scan to add on WeChat</span></div>
         </div>
       </div>
@@ -182,7 +185,7 @@
         <div class="pinfo">
           <h4>Juana</h4>
           <div class="role" data-i18n="2">Travel consultant</div>
-          <a href="mailto:15028383508@163.com">✉️ 15028383508@163.com</a>
+          <a href="mailto:info@magicchinatravel.com">✉️ info@magicchinatravel.com</a>
           <div class="qr-sm"><img src="images/wechat-2.png" alt="WeChat QR" onerror="this.remove()"><span data-i18n="3">Scan to add on WeChat</span></div>
         </div>
       </div>
@@ -228,7 +231,8 @@ window.I18N=[["About us","Sobre nosotros"],
   ["Say hello","Escríbenos"],
   ["Home","Inicio"],
   ["© 2026 Magic China · Guided tours &amp; custom travel across China","© 2026 Magic China · Tours guiados y viajes a medida por China"],
-  ["Independent travel service. Not affiliated with any government body. Photos are placeholder stock images.","Servicio de viajes independiente. Sin vínculo con ningún organismo gubernamental. Las fotos son imágenes de archivo provisionales."]];
+  ["Independent travel service. Not affiliated with any government body. Photos are placeholder stock images.","Servicio de viajes independiente. Sin vínculo con ningún organismo gubernamental. Las fotos son imágenes de archivo provisionales."],
+  ["Chat on WhatsApp","Escríbeme por WhatsApp"]];
 window.I18N_PH=[];
 window.I18N_TITLE="Sobre nosotros — Magic China";
 
@@ -251,6 +255,9 @@ window.I18N_TITLE="Sobre nosotros — Magic China";
     els=document.querySelectorAll('[data-i18n-ph]');
     for(i=0;i<els.length;i++){ var f=els[i]; if(f._en==null) f._en=f.placeholder;
       var q=PH[+f.getAttribute('data-i18n-ph')]; f.placeholder=(es&&q)?q[1]:f._en; }
+    els=document.querySelectorAll('[data-href-es]');
+    for(i=0;i<els.length;i++){ var a=els[i]; if(a._en==null) a._en=a.getAttribute('href');
+      a.setAttribute('href', es?a.getAttribute('data-href-es'):a._en); }
     if(document._enTitle==null) document._enTitle=document.title;
     document.title=(es&&window.I18N_TITLE)?window.I18N_TITLE:document._enTitle;
     var b=document.querySelectorAll('.lang button');
