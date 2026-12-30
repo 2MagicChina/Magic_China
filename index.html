@@ -242,6 +242,11 @@
   .mdots{position:absolute;bottom:12px;left:0;right:0;z-index:2;display:flex;gap:7px;justify-content:center}
   .mdots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55)}
   .mdots span.on{background:#fff}
+  .mdots span{cursor:pointer}
+  .mnav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:38px;border-radius:50%;border:none;background:rgba(0,0,0,.4);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .mnav:hover{background:rgba(0,0,0,.6)}
+  .mnav.prev{left:12px}
+  .mnav.next{right:12px}
   .modal-body{padding:24px 28px 30px}
   .modal-body .mcat{color:var(--gold-deep);font-size:12.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
   .modal-body h3{font-size:25px;margin:6px 0 4px;font-weight:800;line-height:1.2}
@@ -282,7 +287,9 @@
   <div class="nav">
     <a class="brand" href="#top">Magic <span>China</span></a>
     <nav class="links">
+      <a href="#routes" data-i18n="4">Tours</a>
       <a href="about.html" data-i18n="0">About us</a>
+      <a href="#contact" data-i18n="5">Contact</a>
     </nav>
     <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
   </div>
@@ -852,22 +859,28 @@ var TOURS = {
     sh:['images/shanghai-bund.jpg','images/shanghai-pudong.jpg'],
     sc:['images/panda.jpg','images/leshan.jpg','images/dujiangyan.jpg'],
     bj:['images/bj-forbidden.jpg','images/bj-greatwall.jpg','images/bj-tiantan.jpg','images/bj-summerpalace.jpg','images/bj-gubei.jpg','images/bj-hutong.jpg'],
-    hutong:['images/hutong-drumtower.jpg','images/hutong-lake.jpg','images/hutong-yogur.jpg','images/hutong-tanghulu.jpg','images/hutong-noodles.jpg']
+    hutong:['images/hutong-group.jpg','images/hutong-selfie.jpg','images/hutong-drumtower.jpg','images/hutong-lake.jpg','images/hutong-yogur.jpg','images/hutong-tanghulu.jpg','images/hutong-noodles.jpg']
   };
   function photosFor(id,img){
     var set=GALLERIES[id.split('-')[0]]||[], out=[img];
     for(var i=0;i<set.length;i++){ if(out.indexOf(set[i])<0) out.push(set[i]); }
-    return out.slice(0,5);
+    return out.slice(0,8);
   }
   function startGallery(media,n){
     if(galTimer){clearInterval(galTimer);galTimer=null;}
     if(n<=1) return;
     var slides=media.querySelectorAll('.mslide'), dots=media.querySelectorAll('.mdots span'), idx=0;
-    galTimer=setInterval(function(){
+    function show(i){
       slides[idx].classList.remove('on'); if(dots[idx])dots[idx].classList.remove('on');
-      idx=(idx+1)%n;
+      idx=((i%n)+n)%n;
       slides[idx].classList.add('on'); if(dots[idx])dots[idx].classList.add('on');
-    },3000);
+    }
+    function restart(){ if(galTimer)clearInterval(galTimer); galTimer=setInterval(function(){show(idx+1);},3000); }
+    var prevBtn=media.querySelector('.mnav.prev'), nextBtn=media.querySelector('.mnav.next');
+    if(prevBtn) prevBtn.addEventListener('click',function(e){ e.stopPropagation(); show(idx-1); restart(); });
+    if(nextBtn) nextBtn.addEventListener('click',function(e){ e.stopPropagation(); show(idx+1); restart(); });
+    for(var di=0; di<dots.length; di++){ (function(k){ dots[k].addEventListener('click',function(e){ e.stopPropagation(); show(k); restart(); }); })(di); }
+    restart();
   }
   function list(items, cls){
     if(!items||!items.length) return '';
@@ -882,7 +895,10 @@ var TOURS = {
     var photos=photosFor(id,t.img), gh='<div class="mgal">';
     for(var gi=0;gi<photos.length;gi++){ gh+='<div class="mslide'+(gi===0?' on':'')+'" style="background-image:url(\''+photos[gi]+'\')"></div>'; }
     gh+='</div>';
-    if(photos.length>1){ gh+='<div class="mdots">'; for(var gd=0;gd<photos.length;gd++){ gh+='<span'+(gd===0?' class="on"':'')+'></span>'; } gh+='</div>'; }
+    if(photos.length>1){
+      gh+='<button class="mnav prev" aria-label="Previous photo">‹</button><button class="mnav next" aria-label="Next photo">›</button>';
+      gh+='<div class="mdots">'; for(var gd=0;gd<photos.length;gd++){ gh+='<span'+(gd===0?' class="on"':'')+'></span>'; } gh+='</div>';
+    }
     media.innerHTML=gh;
     startGallery(media,photos.length);
     document.getElementById('mCat').textContent=t.cat;
