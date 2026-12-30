@@ -287,6 +287,7 @@
   <div class="nav">
     <a class="brand" href="#top">Magic <span>China</span></a>
     <nav class="links">
+      <a href="#top" data-i18n="134">Home</a>
       <a href="#routes" data-i18n="4">Tours</a>
       <a href="about.html" data-i18n="0">About us</a>
       <a href="#contact" data-i18n="5">Contact</a>
@@ -893,7 +894,8 @@ var TOURS = {
     var media=document.getElementById('mMedia');
     media.style.backgroundImage='';
     var photos=photosFor(id,t.img), gh='<div class="mgal">';
-    for(var gi=0;gi<photos.length;gi++){ gh+='<div class="mslide'+(gi===0?' on':'')+'" style="background-image:url(\''+photos[gi]+'\')"></div>'; }
+    var POS={'images/hutong-group.jpg':'center 100%'};
+    for(var gi=0;gi<photos.length;gi++){ gh+='<div class="mslide'+(gi===0?' on':'')+'" style="background-image:url(\''+photos[gi]+'\');background-position:'+(POS[photos[gi]]||'center')+'"></div>'; }
     gh+='</div>';
     if(photos.length>1){
       gh+='<button class="mnav prev" aria-label="Previous photo">‹</button><button class="mnav next" aria-label="Next photo">›</button>';
@@ -1080,7 +1082,8 @@ window.I18N=[["About us","Sobre nosotros"],
   ["Book on GetYourGuide","Reservar en GetYourGuide"],
   ["Scan to add on WhatsApp","Escanea para añadirme en WhatsApp"],
   ["The route","La ruta"],
-  ["<li>Nanluoguxiang — Peking yogurt tasting</li>\n<li>Maoer Hutong — the empress's story</li>\n<li>Fangzhuanchang Hutong — door carvings reveal who lived there</li>\n<li>Bell &amp; Drum Tower Square — photo stop</li>\n<li>Yandaixie Street — candied fruit skewers (tanghulu)</li>\n<li>Houhai Lake — photo stop</li>\n<li>Local restaurant — zhajiangmian noodles</li>","<li>Nanluoguxiang — degustación de yogur de Pekín</li>\n<li>Maoer Hutong — la historia de la emperatriz</li>\n<li>Fangzhuanchang Hutong — las puertas talladas revelan quién vivía allí</li>\n<li>Plaza de las Torres del Tambor y la Campana — parada para fotos</li>\n<li>Yandaixie Street — brocheta de fruta caramelizada (tanghulu)</li>\n<li>Houhai — parada para fotos</li>\n<li>Restaurante local — fideos zhajiangmian</li>"]];
+  ["<li>Nanluoguxiang — Peking yogurt tasting</li>\n<li>Maoer Hutong — the empress's story</li>\n<li>Fangzhuanchang Hutong — door carvings reveal who lived there</li>\n<li>Bell &amp; Drum Tower Square — photo stop</li>\n<li>Yandaixie Street — candied fruit skewers (tanghulu)</li>\n<li>Houhai Lake — photo stop</li>\n<li>Local restaurant — zhajiangmian noodles</li>","<li>Nanluoguxiang — degustación de yogur de Pekín</li>\n<li>Maoer Hutong — la historia de la emperatriz</li>\n<li>Fangzhuanchang Hutong — las puertas talladas revelan quién vivía allí</li>\n<li>Plaza de las Torres del Tambor y la Campana — parada para fotos</li>\n<li>Yandaixie Street — brocheta de fruta caramelizada (tanghulu)</li>\n<li>Houhai — parada para fotos</li>\n<li>Restaurante local — fideos zhajiangmian</li>"],
+  ["Home","Inicio"]];
 window.I18N_PH=[["Pick a tour above, or leave blank","Elige un tour de arriba o déjalo en blanco"],
   ["Your name","Tu nombre"],
   ["you@email.com","tu@correo.com"],
