@@ -376,7 +376,7 @@
       </div>
 
       <div class="card" data-cat="nature" data-tour="guilin-liriver">
-        <div class="thumb" style="background-image:url('images/guilin-liriver.jpg')">
+        <div class="thumb" style="background-image:url('images/guilin-sunrise.jpg')">
           <span class="chip" data-i18n="141">3-Day Tour</span><span class="days" data-i18n="142">3 days</span>
         </div>
         <div class="body">
@@ -389,7 +389,7 @@
       </div>
 
       <div class="card" data-cat="heritage" data-tour="silk-road">
-        <div class="thumb" style="background-image:url('images/silk-road.jpg')">
+        <div class="thumb" style="background-image:url('images/xian-terracotta.jpg')">
           <span class="chip" data-i18n="147">10-Day Tour</span><span class="days" data-i18n="148">10 days</span>
         </div>
         <div class="body">
@@ -745,12 +745,12 @@ var TOURS = {
     highlights:['Day 1-3 Beijing: Forbidden City, Tian\'anmen, Mutianyu Great Wall, hutongs','Day 4-5 Xi\'an: Terracotta Army, City Wall, Muslim Quarter','Day 6-8 Shanghai: the Bund, Yu Garden, Shanghai Tower, a Huangpu river cruise'],
     includes:['Private car & driver in each city','Spanish or English-speaking guide — you choose, it\'s never assigned at random','4-star (or equivalent) hotels, breakfast included','Domestic flights/trains between cities','Entrance tickets to all listed sites'],
     excludes:['International flights','Meals other than breakfast','Personal expenses']},
-  'guilin-liriver': {cat:'Guilin · Yangshuo · 3 Days', title:'Guilin & Yangshuo: The Li River', meta:'3 days · From €480 per person', img:'images/guilin-liriver.jpg', video:'', note:'The landscape on the back of the ¥20 note — slow-paced, no forced shopping stops',
+  'guilin-liriver': {cat:'Guilin · Yangshuo · 3 Days', title:'Guilin & Yangshuo: The Li River', meta:'3 days · From €480 per person', img:'images/guilin-sunrise.jpg', video:'', note:'The landscape on the back of the ¥20 note — slow-paced, no forced shopping stops',
     price:'From €480 per person',
     highlights:['Li River cruise through the karst peaks','Reed Flute Cave in Guilin','Yangshuo West Street and the countryside around it','A noticeably slower pace than the big-city routes'],
     includes:['Private car & driver, exclusively for your group','Spanish or English-speaking guide — you choose, it\'s never assigned at random','Li River cruise ticket','4-star (or equivalent) hotels, breakfast included','Hotel pick-up & drop-off','Entrance tickets'],
     excludes:['International/domestic flights to Guilin','Meals not specified','Personal expenses']},
-  'silk-road': {cat:'Xi\'an · Dunhuang · Kashgar · 10 Days', title:'Silk Road: Xi\'an to Kashgar', meta:'10 days · From €990 per person', img:'images/silk-road.jpg', video:'', note:'For travelers who\'ve already seen Beijing and Shanghai and want something different',
+  'silk-road': {cat:'Xi\'an · Dunhuang · Kashgar · 10 Days', title:'Silk Road: Xi\'an to Kashgar', meta:'10 days · From €990 per person', img:'images/xian-terracotta.jpg', video:'', note:'For travelers who\'ve already seen Beijing and Shanghai and want something different',
     price:'From €990/person (groups of 5+) · €1,450/person (2 travelers)',
     highlights:['Terracotta Army in Xi\'an','Mogao Caves and the singing sand dunes of Dunhuang','Turpan\'s ancient ruins and Flaming Mountains','Kashgar\'s Sunday Bazaar and old town — Central Asian China'],
     includes:['Private car & driver in each city','Domestic flights/trains between cities','Spanish or English-speaking guide — you choose, it\'s never assigned at random','4-star (or equivalent) hotels, breakfast included','Entrance tickets'],
@@ -872,8 +872,10 @@ var TOURS = {
     sc:['images/panda.jpg','images/leshan.jpg','images/dujiangyan.jpg'],
     bj:['images/bj-forbidden.jpg','images/bj-greatwall.jpg','images/bj-tiantan.jpg','images/bj-summerpalace.jpg','images/bj-gubei.jpg','images/bj-hutong.jpg'],
     hutong:['images/hutong-group.jpg','images/hutong-alley.jpg','images/hutong-drumtower.jpg','images/hutong-lake.jpg','images/hutong-yogur.jpg','images/hutong-tanghulu.jpg','images/hutong-noodles.jpg'],
-    golden:['images/bj-greatwall.jpg','images/shanghai-bund.jpg','images/shanghai-pudong.jpg'],
-    grand:['images/bj-forbidden.jpg','images/zhangjiajie.jpg','images/tianmen.jpg','images/glassbridge.jpg','images/shanghai-bund.jpg']
+    golden:['images/bj-greatwall.jpg','images/xian-terracotta.jpg','images/shanghai-bund.jpg','images/shanghai-pudong.jpg'],
+    grand:['images/bj-forbidden.jpg','images/xian-terracotta.jpg','images/zhangjiajie.jpg','images/tianmen.jpg','images/glassbridge.jpg','images/guilin-sunrise.jpg','images/shanghai-bund.jpg'],
+    guilin:['images/guilin-sunrise.jpg','images/yangshuo-landscape.jpg','images/guilin-cormorant.jpg'],
+    silk:['images/xian-terracotta.jpg','images/kashgar-oldtown.jpg','images/xinjiang-mountains.jpg','images/dunhuang-mingsha.jpg']
   };
   function photosFor(id,img){
     var set=GALLERIES[id.split('-')[0]]||[], out=[img];
