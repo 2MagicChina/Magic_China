@@ -559,7 +559,11 @@
   <div class="wrap">
     <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:center">
       <div style="flex:1 1 320px;max-width:460px">
-        <img src="images/bj-hutong.jpg" alt="Hutong tour" style="width:100%;border-radius:var(--radius);box-shadow:var(--shadow);display:block">
+        <div class="card" data-tour="hutong-secret" style="cursor:pointer;height:auto;display:block;border:none;box-shadow:var(--shadow);border-radius:var(--radius);overflow:hidden">
+          <div class="thumb" style="background-image:url('images/hutong-alley.jpg');height:280px">
+            <span class="more" style="position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.92);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700" data-i18n="41">View details →</span>
+          </div>
+        </div>
       </div>
       <div style="flex:1 1 360px;max-width:520px">
         <div class="tag" data-i18n="126">New experience</div>
@@ -709,8 +713,11 @@
       <div id="mHi"></div>
       <div id="mInc"></div>
       <div id="mExc"></div>
-      <div class="mprice" data-i18n="123">Price: <b data-i18n="40">Price on request</b></div>
-      <button class="btn btn-primary" id="mEnquire" data-i18n="124">Enquire about this tour →</button>
+      <div class="mprice" id="mPrice" data-i18n="123">Price: <b data-i18n="40">Price on request</b></div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <button class="btn btn-primary" id="mEnquire" data-i18n="124">Enquire about this tour →</button>
+        <a class="btn btn-ghost" id="mBook" target="_blank" rel="noopener" style="display:none"></a>
+      </div>
     </div>
   </div>
 </div>
@@ -718,6 +725,11 @@
 <script>
 // ---- Tour data (add a YouTube video id to "video" to embed a real video) ----
 var TOURS = {
+  'hutong-secret': {cat:'Beijing · 3 Hours · Small Group', title:'Secret Hutong Tour: 5 Mysteries & Tastings', meta:'Beijing · 3 hours · From €45 per person', img:'images/hutong-alley.jpg', video:'', note:'Live guide in Spanish · Small group, max 8 travelers',
+    price:'From €45 per person', book:'https://www.getyourguide.com/es-es/pekin-l186/pekin-tour-secreto-por-los-hutongs-5-misterios-y-degustaciones-t1639724/',
+    highlights:['Follow 5 clues through the hutongs: a vanished empress, talking doors, a bell-tower legend','Route: Nanluoguxiang → Maoer Hutong → Fangzhuanchang Hutong → Bell & Drum Tower Square → Yandaixie Street → Houhai → a local restaurant','Taste Peking yogurt, candied fruit skewers (tanghulu) and zhajiangmian noodles','A local guide who knows every alley, door and legend'],
+    includes:['Local guide (Spanish)','5-clue exploration game','Peking yogurt tasting','Candied fruit tasting (tanghulu)','Zhajiangmian noodles tasting'],
+    excludes:['Hotel pick-up & drop-off','Other meals, drinks & personal expenses']},
   'sh-day': {cat:'Shanghai · Full Day', title:'Classic Shanghai Day Tour', meta:'Shanghai · 1 day · Price on request', img:'images/shanghai-pudong.jpg', video:'', note:'Departures daily · hotel pick-up included',
     highlights:['Old & new Shanghai in a single day','Ascend Shanghai Tower for sweeping city views','Evening Huangpu River cruise past the illuminated skyline','Wander Yu Garden & the City God Temple bazaar'],
     includes:['Private air-conditioned transfers','English-speaking guide','Shanghai Tower ticket','Huangpu River cruise'], excludes:[]},
@@ -839,7 +851,8 @@ var TOURS = {
     zjj:['images/zhangjiajie.jpg','images/tianmen.jpg','images/glassbridge.jpg'],
     sh:['images/shanghai-bund.jpg','images/shanghai-pudong.jpg'],
     sc:['images/panda.jpg','images/leshan.jpg','images/dujiangyan.jpg'],
-    bj:['images/bj-forbidden.jpg','images/bj-greatwall.jpg','images/bj-tiantan.jpg','images/bj-summerpalace.jpg','images/bj-gubei.jpg','images/bj-hutong.jpg']
+    bj:['images/bj-forbidden.jpg','images/bj-greatwall.jpg','images/bj-tiantan.jpg','images/bj-summerpalace.jpg','images/bj-gubei.jpg','images/bj-hutong.jpg'],
+    hutong:['images/hutong-drumtower.jpg','images/hutong-lake.jpg','images/hutong-yogur.jpg','images/hutong-tanghulu.jpg','images/hutong-noodles.jpg']
   };
   function photosFor(id,img){
     var set=GALLERIES[id.split('-')[0]]||[], out=[img];
@@ -879,6 +892,12 @@ var TOURS = {
     document.getElementById('mHi').innerHTML  = (t.highlights&&t.highlights.length)?('<h4>'+ui().hi+'</h4>'+list(t.highlights)):'';
     document.getElementById('mInc').innerHTML = (t.includes&&t.includes.length)?('<h4>'+ui().inc+'</h4>'+list(t.includes)):'';
     document.getElementById('mExc').innerHTML = (t.excludes&&t.excludes.length)?('<h4>'+ui().exc+'</h4>'+list(t.excludes,'excl')):'';
+    var mPrice=document.getElementById('mPrice');
+    if(t.price){ mPrice.removeAttribute('data-i18n'); mPrice.innerHTML=(window.LANG==='es'?'Precio: ':'Price: ')+'<b>'+t.price+'</b>'; }
+    else { mPrice.setAttribute('data-i18n','123'); mPrice.innerHTML='Price: <b data-i18n="40">Price on request</b>'; }
+    var mBook=document.getElementById('mBook');
+    if(t.book){ mBook.style.display=''; mBook.href=t.book; mBook.textContent=(window.LANG==='es'?'Reservar en GetYourGuide':'Book on GetYourGuide'); }
+    else { mBook.style.display='none'; }
     modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
     document.body.style.overflow='hidden';
   }
@@ -893,7 +912,7 @@ var TOURS = {
     setTimeout(function(){ var f=document.getElementById('fName'); if(f) f.focus(); }, 450);
   }
   // open modal when a card is clicked
-  var cards=document.querySelectorAll('#routes .card[data-tour]');
+  var cards=document.querySelectorAll('#routes .card[data-tour], #hutong-promo .card[data-tour]');
   for(var i=0;i<cards.length;i++){
     (function(card){ card.addEventListener('click',function(){ openModal(card.getAttribute('data-tour')); }); })(cards[i]);
   }
@@ -1055,6 +1074,11 @@ window.I18N_PH=[["Pick a tour above, or leave blank","Elige un tour de arriba o 
 window.I18N_TITLE="Magic China — Itinerarios a medida por China para viajeros extranjeros";
 
 var TOURS_ES={
+  'hutong-secret': {cat:'Pekín · 3 horas · Grupo reducido', title:'Tour Secreto por los Hutongs: 5 Misterios y Degustaciones', meta:'Pekín · 3 horas · Desde €45 por persona', note:'Guía en vivo en español · Grupo reducido, máximo 8 viajeros',
+    price:'Desde €45 por persona',
+    highlights:['Sigue 5 pistas por los hutongs: una emperatriz desaparecida, puertas que hablan, la leyenda de la Torre de la Campana','Ruta: Nanluoguxiang → Maoer Hutong → Fangzhuanchang Hutong → Plaza de las Torres del Tambor y la Campana → Yandaixie Street → Houhai → un restaurante local','Prueba yogur de Pekín, brochetas de fruta caramelizada (tanghulu) y fideos zhajiangmian','Un guía local que conoce cada callejón, puerta y leyenda'],
+    includes:['Guía local (español)','Juego de exploración con 5 pistas','Degustación de yogur de Pekín','Degustación de fruta caramelizada (tanghulu)','Degustación de fideos zhajiangmian'],
+    excludes:['Recogida y traslado al hotel','Otras comidas, bebidas y gastos personales']},
   'sh-day': {cat:'Shanghái · Día completo', title:'Shanghái clásico en un día', meta:'Shanghái · 1 día · Precio a consultar', note:'Salidas diarias · recogida en el hotel incluida',
     highlights:['El Shanghái antiguo y moderno en un solo día','Sube a la Torre de Shanghái para disfrutar de vistas panorámicas','Crucero nocturno por el río Huangpu frente al skyline iluminado','Paseo por el Jardín Yuyuan y el bazar del Templo del Dios de la Ciudad'],
     includes:['Traslados privados con aire acondicionado','Guía de habla hispana','Entrada a la Torre de Shanghái','Crucero por el río Huangpu']},
